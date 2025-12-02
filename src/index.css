@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+
+h1{
+  font-family: "Averia Serif Libre", serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+h4 {
+  font-family: "Caveat", cursive;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 700;
+}
+
+
+p {
+  font-family: "Courier Prime", monospace;
+  font-weight: 500;
+  font-style: normal;
+}
+
+        
+.mask-link {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1;          
+  height: 1.2em;          
+  padding: 0.15em 0;       
+  vertical-align: middle;
+}
+
+.mask-link:active{
+  color: lightgray;
+}
+
+/* original visible text (layer 1) */
+.mask-link__text {
+  display: inline-block;
+  transform: translateY(0);
+  transition: transform .35s ease;
+  white-space: nowrap;
+}
+
+.mask-link::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  display: inline-block;
+  width: 100%;
+  transform: translateY(100%);    
+  transition: transform .35s ease;
+  pointer-events: none;           
+  white-space: nowrap;
+}
+
+.mask-link:hover .mask-link__text {
+  transform: translateY(-130%);
+}
+.mask-link:hover::after {
+  transform: translateY(0);
+}
+
+.isnav {
+  background: white;
+  color: black;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+.nav{
+  transition: 1s;
+}
